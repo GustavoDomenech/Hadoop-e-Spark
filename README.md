@@ -16,12 +16,12 @@ Implementar consultas distribuídas sobre registros de acesso a um servidor web 
 | Q4 | Soma de bytes transferidos por recurso | — | Sim |
 | Q5 | Dez recursos mais acessados, em ordem decrescente de quantidade e com desempate pelo nome do recurso em ordem crescente | — | Sim |
 
-Q4 e Q5 foram implementadas em Spark. No Hadoop, foram implementadas as consultas Q1, Q2 e Q3.
+Q4 e Q5 foram implementadas somente em Spark. No Hadoop, foram implementadas Q1, Q2 e Q3.
 
 ## 3. Estrutura do projeto
 
 ```text
-analise-logs/
+Hadoop-e-Spark/
 ├── dados/
 │   ├── logs_exemplo.csv
 │   └── resultados_esperados.txt
@@ -54,11 +54,11 @@ analise-logs/
 └── README.md
 ```
 
-Os arquivos de entrada dos experimentos maiores não são armazenados no pacote, pois podem ser regenerados pelo script `gerar_logs.py`. As saídas processadas, os CSVs de medição e os logs das execuções foram preservados em `resultados/`.
+Os arquivos de entrada dos experimentos maiores não são armazenados no repositório, pois podem ser regenerados pelo script `gerar_logs.py`. As saídas processadas, os CSVs de medição e os logs das execuções foram preservados em `resultados/`.
 
 ## 4. Formato e geração dos dados
 
-O CSV utiliza o cabeçalho e as colunas abaixo:
+O CSV utiliza o cabeçalho e as colunas:
 
 ```text
 timestamp,ip,recurso,status,bytes
@@ -74,38 +74,102 @@ python3 gerar_logs.py --registros 1000000 --saida dados/logs_1m.csv
 python3 gerar_logs.py --registros 10000000 --saida dados/logs_10m.csv
 ```
 
-A quantidade indicada corresponde aos registros de dados; o gerador também escreve uma linha de cabeçalho.
+A quantidade indicada corresponde aos registros de dados; o gerador também escreve uma linha de cabeçalho. O arquivo `dados/logs_exemplo.csv` contém o conjunto pequeno utilizado na validação inicial.
 
 ## 5. Ambiente de execução
 
-Os experimentos foram executados no cluster Xivoco, com um nó master e três workers. As versões observadas durante a execução foram:
+Os experimentos foram executados no cluster Xivoco, com um nó master e três workers. As versões observadas durante as execuções foram:
 
 - Hadoop 3.5.0;
 - Apache Spark 3.5.6;
 - Java 17.0.20.1;
 - Python 3.10.12.
 
-O HDFS utilizou tamanho de bloco de 128 MiB. O YARN anunciava 8 GiB e 8 vCores por NodeManager. Entretanto, a inspeção do cgroup v2 dos workers mostrou `cpu.max = 100000 100000`, equivalente a uma cota de aproximadamente um CPU por worker. Portanto, os vCores anunciados pelo YARN não devem ser interpretados como a quantidade efetiva de CPU disponível para os processos no ambiente.
+O HDFS utilizou blocos de 128 MiB. O YARN anunciava 8 GiB e 8 vCores por NodeManager. Entretanto, a inspeção do cgroup v2 dos workers mostrou `cpu.max = 100000 100000`, equivalente a uma cota de aproximadamente um CPU-equivalente por worker. Portanto, os vCores anunciados pelo YARN não devem ser interpretados como a quantidade efetiva de CPU disponível aos processos no ambiente.
 
-Essas características são relevantes para interpretar os resultados, principalmente no experimento com quatro tarefas ou executores.
+Essas características são importantes para interpretar os resultados, principalmente no experimento com quatro tarefas ou executores.
 
-## 6. Preparação do ambiente
+## 6. Preparação do ambiente Xivoco
 
-Os comandos abaixo pressupõem que Hadoop, HDFS, YARN e Spark já estejam configurados e em execução no ambiente Xivoco.
+Esta seção descreve o procedimento para iniciar um novo ambiente Xivoco e preparar o projeto. O script `iniciar-cluster.sh` é fornecido pelo ambiente Xivoco no diretório do usuário; ele não faz parte deste repositório.
 
-Para disponibilizar o PySpark no Python do ambiente, foi utilizado:
+### 6.1 Abrir o ambiente e iniciar o cluster
+
+1. Entre na plataforma Xivoco e inicie/abra uma sessão de laboratório com o cluster Hadoop/Spark.
+2. Abra o terminal do nó **master**.
+3. No terminal do master, execute:
+
+```bash
+cd /home/aluno
+./iniciar-cluster.sh
+```
+
+O script inicia os serviços e os nós disponibilizados para a sessão. Aguarde a inicialização terminar antes de executar os trabalhos.
+
+### 6.2 Verificar HDFS e YARN
+
+Confira se os DataNodes do HDFS estão ativos:
+
+```bash
+hdfs dfsadmin -report
+```
+
+Confira se os NodeManagers dos workers foram registrados no YARN:
+
+```bash
+yarn node -list
+```
+
+No ambiente utilizado neste trabalho, esperávamos encontrar três NodeManagers ativos, correspondentes aos três workers. Se algum nó não aparecer, não inicie os benchmarks: verifique a inicialização do cluster primeiro.
+
+Também é possível conferir as versões instaladas:
+
+```bash
+hadoop version
+spark-submit --version
+java -version
+python3 --version
+```
+
+### 6.3 Baixar o projeto no master
+
+Se o repositório ainda não estiver no ambiente, clone-o no master:
+
+```bash
+cd /home/aluno
+git clone https://github.com/GustavoDomenech/Hadoop-e-Spark.git
+cd Hadoop-e-Spark
+```
+
+Se já existir uma cópia do projeto, entre nela e atualize:
+
+```bash
+cd /home/aluno/Hadoop-e-Spark
+git pull
+```
+
+Os comandos seguintes devem ser executados a partir da raiz do repositório, onde estão as pastas `hadoop/`, `spark/`, `dados/` e `resultados/`.
+
+### 6.4 Configurar o ambiente Python do Spark
+
+Na sessão do terminal em que os comandos Spark serão executados, configure:
 
 ```bash
 export SPARK_HOME=/opt/spark
 export PYTHONPATH="$SPARK_HOME/python:$(find "$SPARK_HOME/python/lib" -name 'py4j-*.zip' | head -n 1):$PYTHONPATH"
 ```
 
-### Compilar o Hadoop
+- `SPARK_HOME` informa onde o Spark está instalado.
+- `PYTHONPATH` inclui os módulos Python do Spark e a biblioteca Py4J, utilizada na comunicação entre Python e a JVM.
+- Se abrir outro terminal, pode ser necessário repetir esses comandos.
+
+### 6.5 Compilar o Hadoop
 
 A compilação do código Java e a criação do JAR são feitas com:
 
 ```bash
 mkdir -p hadoop/build
+
 javac -encoding UTF-8 \
   -classpath "$(hadoop classpath)" \
   -d hadoop/build hadoop/src/*.java
@@ -113,61 +177,99 @@ javac -encoding UTF-8 \
 jar -cvf hadoop/logs-mapreduce.jar -C hadoop/build .
 ```
 
-O `LogDriver` aceita `q1`, `q2` ou `q3`, o caminho de entrada, o caminho de saída e, opcionalmente, um tamanho de split em bytes. A execução especulativa de Maps e Reduces foi desabilitada no código utilizado no benchmark de paralelismo.
+O `LogDriver` aceita `q1`, `q2` ou `q3`, o caminho de entrada, o caminho de saída e, opcionalmente, um tamanho de split em bytes. A execução especulativa de Maps e Reduces foi desabilitada no código utilizado no experimento de paralelismo.
 
-### Enviar os dados ao HDFS
+## 7. Gerar e enviar os dados ao HDFS
 
-Depois de gerar os CSVs localmente, crie o diretório e envie os arquivos:
+Para uma demonstração rápida, envie primeiro o conjunto pequeno que já está no repositório:
 
 ```bash
 hdfs dfs -mkdir -p /dados/logs
 hdfs dfs -put -f dados/logs_exemplo.csv /dados/logs/
+hdfs dfs -ls /dados/logs
+```
+
+Para reproduzir os benchmarks, gere os três volumes maiores:
+
+```bash
+python3 gerar_logs.py --registros 10000 --saida dados/logs_10k.csv
+python3 gerar_logs.py --registros 1000000 --saida dados/logs_1m.csv
+python3 gerar_logs.py --registros 10000000 --saida dados/logs_10m.csv
+```
+
+Envie os arquivos gerados ao HDFS:
+
+```bash
 hdfs dfs -put -f dados/logs_10k.csv /dados/logs/
 hdfs dfs -put -f dados/logs_1m.csv /dados/logs/
 hdfs dfs -put -f dados/logs_10m.csv /dados/logs/
+hdfs dfs -ls /dados/logs
 ```
 
-## 7. Executar as consultas
+O parâmetro `-f` permite substituir um arquivo de mesmo nome no destino.
 
-### Hadoop MapReduce
+## 8. Executar as consultas
 
-O formato geral é:
+### 8.1 Hadoop MapReduce
+
+Formato geral:
 
 ```bash
 hadoop jar hadoop/logs-mapreduce.jar LogDriver <q1|q2|q3> <entrada-HDFS> <saida-HDFS>
 ```
 
-Exemplo de Q2:
+Exemplo de Q2 com o conjunto pequeno:
 
 ```bash
 hadoop jar hadoop/logs-mapreduce.jar LogDriver q2 \
-  hdfs:///dados/logs/logs_10m.csv \
-  hdfs:///dados/resultados/q2_hadoop_10m
+  hdfs:///dados/logs/logs_exemplo.csv \
+  hdfs:///dados/resultados/q2_hadoop_demo
 ```
 
-### Spark
+### 8.2 Apache Spark
 
-O formato geral é:
+Formato geral:
 
 ```bash
 spark-submit --master yarn --deploy-mode client \
   spark/consultas.py <q1|q2|q3|q4|q5> <entrada-HDFS> <saida-HDFS>
 ```
 
-Exemplo de Q2:
+Exemplo de Q2 com o conjunto pequeno:
 
 ```bash
 spark-submit --master yarn --deploy-mode client \
   spark/consultas.py q2 \
-  hdfs:///dados/logs/logs_10m.csv \
-  hdfs:///dados/resultados/q2_spark_10m
+  hdfs:///dados/logs/logs_exemplo.csv \
+  hdfs:///dados/resultados/q2_spark_demo
 ```
 
-As consultas gravam os resultados em diretórios do HDFS. O modo de escrita `errorifexists` do Spark e o comportamento de saída do Hadoop não permitem reutilizar um diretório de saída já existente; use um novo caminho a cada execução.
+As consultas gravam os resultados em diretórios do HDFS. O modo de escrita `errorifexists` do Spark e o comportamento de saída do Hadoop não permitem reutilizar um diretório já existente; utilize um novo caminho a cada execução.
 
-## 8. Experimento principal de desempenho
+Para visualizar os resultados:
 
-A consulta Q2 foi executada para os volumes de 10 mil, 1 milhão e 10 milhões de registros, com três repetições para cada combinação de framework e volume.
+```bash
+hdfs dfs -cat /dados/resultados/q2_hadoop_demo/part-*
+hdfs dfs -cat /dados/resultados/q2_spark_demo/part-*
+```
+
+### 8.3 Diferenças de implementação
+
+No Hadoop MapReduce, a lógica é dividida explicitamente em etapas. O Mapper lê cada registro e emite pares intermediários de chave e valor. Depois, o Reducer recebe os valores agrupados por chave e realiza a agregação. O Driver configura o trabalho, seleciona o Mapper, define os tipos e informa os caminhos de entrada e saída. Isso oferece maior controle sobre o fluxo de processamento, mas exige mais código e configuração.
+
+No Spark, as consultas utilizam DataFrames e operações de alto nível, como `groupBy`, `agg`, `orderBy` e `limit`. O framework organiza o plano de execução e as etapas distribuídas. Isso torna a implementação mais curta e simples para consultas tabulares, embora parte do controle de baixo nível fique abstraída pelo framework.
+
+Em resumo, Hadoop permite controlar explicitamente as etapas de MapReduce; Spark oferece uma API mais simples e expressiva para operações de dados.
+
+## 9. Experimento principal de desempenho
+
+A consulta Q2 foi executada nos volumes de 10 mil, 1 milhão e 10 milhões de registros, com três repetições para cada combinação de framework e volume.
+
+Antes de executar, crie o diretório local utilizado para armazenar os logs:
+
+```bash
+mkdir -p resultados/logs
+```
 
 O script `benchmark.py` executa um framework e volume por chamada. Exemplo:
 
@@ -183,17 +285,17 @@ python3 benchmark.py --framework spark --volume 10m --repeticoes 3 --lote v2
 
 O parâmetro `--lote` identifica um conjunto de execuções. Ao repetir o experimento, utilize um novo nome de lote para não colidir com os diretórios de saída já existentes no HDFS. Os tempos são acrescentados a `resultados/tempos_brutos.csv`.
 
-## 9. Experimento de paralelismo
+## 10. Experimento de paralelismo
 
-O script `benchmark_paralelismo.py` executa automaticamente 18 trabalhos: Hadoop e Spark, nas configurações P1, P2 e P4, com três repetições por configuração. Ele cria um identificador de lote com data e hora, diretórios de saída exclusivos no HDFS, logs e arquivos CSV com tempos e medianas.
+O script `benchmark_paralelismo.py` executa automaticamente 18 trabalhos: Hadoop e Spark nas configurações P1, P2 e P4, com três repetições por configuração. Ele cria um identificador de lote com data e hora, diretórios de saída exclusivos no HDFS, logs e arquivos CSV com tempos e medianas.
 
 As configurações utilizadas foram:
 
 | Configuração | Hadoop | Spark |
 |---|---|---|
-| P1 | 1 split / Mapper | 1 executor, 1 partição de leitura |
-| P2 | 2 splits / Mappers | 2 executores, 2 partições de leitura |
-| P4 | 4 splits / Mappers | 4 executores, 4 partições de leitura |
+| P1 | 1 split / Mapper | 1 executor e 1 partição de leitura |
+| P2 | 2 splits / Mappers | 2 executores e 2 partições de leitura |
+| P4 | 4 splits / Mappers | 4 executores e 4 partições de leitura |
 
 O Hadoop utilizou tamanhos de split de 512, 256 e 128 MiB, respectivamente. No Spark, foram configurados os tamanhos máximos das partições de entrada e os limites mínimo e máximo de partições para 1, 2 e 4.
 
@@ -205,15 +307,17 @@ python3 benchmark_paralelismo.py
 
 O script valida cada saída após a medição, verificando 500 IPs e 10 milhões de acessos. A validação não integra o tempo cronometrado.
 
-## 10. Critério de medição
+As configurações não representam uma igualdade perfeita de recursos entre os frameworks: no Hadoop, os splits definem a divisão da leitura; no Spark, executores definem recursos de execução e partições definem a divisão do trabalho. No Spark, `spark.sql.shuffle.partitions=1` foi mantido fixo para não variar também o paralelismo das etapas de agregação. Assim, o experimento compara configurações de paralelismo de leitura, mantendo a etapa final de agregação mais controlada.
 
-Nos dois scripts de benchmark, o intervalo medido envolve a execução do processo externo do framework: inicialização/submissão, leitura do arquivo no HDFS, processamento e gravação do resultado no HDFS. A geração dos datasets e o envio ao HDFS são etapas anteriores e ficam fora do intervalo cronometrado.
+## 11. Critério de medição
+
+Nos dois scripts de benchmark, o intervalo medido envolve a execução do processo externo do framework: inicialização e submissão, leitura do arquivo no HDFS, processamento e gravação do resultado no HDFS. A geração dos datasets e o envio ao HDFS são etapas anteriores e ficam fora do intervalo cronometrado.
 
 Cada configuração foi executada três vezes. A mediana foi utilizada como medida principal de comparação. No experimento de paralelismo, também foram calculados média, desvio-padrão amostral, coeficiente de variação e amplitude dos tempos.
 
-## 11. Resultados registrados
+## 12. Resultados registrados
 
-### Experimento principal — mediana dos tempos
+### 12.1 Experimento principal — mediana dos tempos
 
 | Volume | Hadoop | Spark |
 |---|---:|---:|
@@ -221,7 +325,9 @@ Cada configuração foi executada três vezes. A mediana foi utilizada como medi
 | 1 milhão | 36,908 s | 38,210 s |
 | 10 milhões | 56,185 s | 43,679 s |
 
-### Experimento de paralelismo — mediana dos tempos
+Nos volumes de 10 mil e 1 milhão, Hadoop apresentou menor tempo. Para 10 milhões de registros, Spark foi mais rápido. O resultado mostra que o desempenho observado depende do volume e dos custos de inicialização e execução de cada framework.
+
+### 12.2 Experimento de paralelismo — mediana dos tempos
 
 | Configuração | Hadoop | Spark |
 |---|---:|---:|
@@ -229,11 +335,11 @@ Cada configuração foi executada três vezes. A mediana foi utilizada como medi
 | P2 | 55,889 s | 41,651 s |
 | P4 | 57,257 s | 56,385 s |
 
-No experimento de paralelismo, P2 apresentou a menor mediana nos dois frameworks. O aumento para P4 não trouxe ganho adicional; no Spark, houve aumento expressivo do tempo mediano. Todas as 18 execuções do experimento de paralelismo foram concluídas com código de saída zero e validadas com 500 IPs e 10 milhões de acessos.
+P2 apresentou a menor mediana nos dois frameworks. O aumento para P4 não trouxe ganho adicional; no Spark, houve aumento expressivo do tempo mediano. Todas as 18 execuções do experimento de paralelismo foram concluídas com código de saída zero e validadas com 500 IPs e 10 milhões de acessos.
 
 Os resultados são observações do ambiente utilizado e não devem ser generalizados para clusters com capacidade de hardware ou configuração diferentes.
 
-## 12. Arquivos de resultados
+## 13. Arquivos de resultados
 
 - `resultados/tempos_brutos.csv`: tempos individuais do experimento principal.
 - `resultados/medianas_principal.csv`: estatísticas agregadas do experimento principal.
@@ -245,7 +351,31 @@ Os resultados são observações do ambiente utilizado e não devem ser generali
 - `resultados/logs/`: logs das execuções; os testes preliminares estão em `resultados/logs/diagnostico/`.
 - `resultados/graficos/`: figuras dos experimentos.
 
-## 13. Geração dos gráficos
+## 14. Preservar os resultados antes de encerrar o Xivoco
+
+As saídas dos trabalhos ficam no HDFS, que utiliza os discos dos DataNodes. Em sessões nas quais os containers ou discos dos workers são recriados, não se deve considerar o HDFS como armazenamento permanente.
+
+Copie as saídas importantes do HDFS para o diretório local do master antes de encerrar a sessão. Exemplo:
+
+```bash
+mkdir -p resultados/saidas_hdfs
+
+hdfs dfs -get -f \
+  /dados/resultados/q2_hadoop_demo \
+  resultados/saidas_hdfs/
+```
+
+Para copiar uma pasta de benchmark, utilize o caminho do lote executado, por exemplo:
+
+```bash
+hdfs dfs -get -f \
+  /dados/benchmark/v1 \
+  resultados/benchmark_principal/
+```
+
+Depois, compacte ou transfira o diretório local para fora do ambiente. Os arquivos locais do master e os dados nos workers podem ter políticas de persistência diferentes; utilize também as opções de salvamento oferecidas pela plataforma Xivoco.
+
+## 15. Geração dos gráficos
 
 Com Python e Matplotlib instalados, os gráficos podem ser recriados a partir dos CSVs:
 
