@@ -41,7 +41,7 @@ def main():
         .getOrCreate()
     )
 
-    # Define explicitamente os tipos das colunas
+    #define explicitamente os tipos das colunas
     esquema = StructType([
         StructField("timestamp", StringType(), True),
         StructField("ip", StringType(), True),
@@ -52,7 +52,7 @@ def main():
 
     try:
 
-        # Le os dados diretamente do HDFS
+        #le os dados diretamente do HDFS
         logs = (
             spark.read
             .option("header", "true")
@@ -61,14 +61,14 @@ def main():
             .csv(args.entrada)
         )
 
-        # Q1 - Quantidade total de acessos
+        #Q1 - quantidade total de acessos
         if args.consulta == "q1":
 
             resultado = logs.agg(
                 F.count("*").alias("total")
             )
 
-        # Q2 - Quantidade de acessos por IP
+        #Q2 - Quantidade de acessos por ip
         elif args.consulta == "q2":
 
             resultado = (
@@ -79,7 +79,7 @@ def main():
                 .orderBy("ip")
             )
 
-        # Q3 - Quantidade de acessos por status HTTP
+        #Q3 - quantidade de acessos por status HTTP
         elif args.consulta == "q3":
 
             resultado = (
@@ -90,7 +90,7 @@ def main():
                 .orderBy("status")
             )
 
-        # Q4 - Soma dos bytes por recurso
+        #Q4 - soma dos bytes por recurso
         elif args.consulta == "q4":
 
             resultado = (
@@ -101,7 +101,7 @@ def main():
                 .orderBy("recurso")
             )
 
-        # Q5 - Dez recursos mais acessados
+        #Q5 - dez recursos mais acessados
         elif args.consulta == "q5":
 
             resultado = (
@@ -116,7 +116,7 @@ def main():
                 .limit(10)
             )
 
-        # Grava o resultado no HDFS
+        #grava o resultado no HDFS
         (
             resultado.write
             .mode("errorifexists")
