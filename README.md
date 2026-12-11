@@ -1,4 +1,4 @@
-# Análise Distribuída de Logs com Hadoop MapReduce e Apache Spark 
+# Análise Distribuída de Logs com Hadoop MapReduce e Apache Spark
 
 Projeto acadêmico de análise de logs HTTP em CSV, utilizando Hadoop MapReduce (Java) e Apache Spark (PySpark) em um cluster disponibilizado pelo ambiente Xivoco.
 
