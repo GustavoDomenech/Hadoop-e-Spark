@@ -18,14 +18,14 @@ public class LogReducer
 
         int total = 0;
 
-        // Soma todas as ocorrências daquele IP
+        //soma todas as ocorrências daquele ip
         for (IntWritable valor : valores) {
             total += valor.get();
         }
 
         resultado.set(total);
 
-        // Emite (IP, total)
+        //emite (ip, total)
         contexto.write(ip, resultado);
     }
 }
