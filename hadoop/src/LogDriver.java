@@ -34,7 +34,7 @@ public class LogDriver {
 
         job.setJarByClass(LogDriver.class);
 
-        // Seleciona o Mapper conforme a consulta
+        //seleciona o mapper
         if (consulta.equals("q1")) {
             job.setMapperClass(LogMapperQ1.class);
 
@@ -50,17 +50,17 @@ public class LogDriver {
             return;
         }
 
-        // Reducer compartilhado pelas consultas
+        //reducer compartilhado pelas consultas
         job.setReducerClass(LogReducer.class);
 
-        // Tipos dos pares intermediários e finais
+        //tipos dos pares intermediários e finais
         job.setMapOutputKeyClass(Text.class);
         job.setMapOutputValueClass(IntWritable.class);
 
         job.setOutputKeyClass(Text.class);
         job.setOutputValueClass(IntWritable.class);
 
-	// Configura o tamanho das divisões de entrada, se informado
+	//configura o tamanho das divisões de entrada, se informado
 	if (args.length == 4) {
 
     	long tamanhoSplit = Long.parseLong(args[3]);
@@ -83,7 +83,7 @@ public class LogDriver {
 	}
 
 
-        // Define entrada e saída no HDFS
+        //define entrada e saída no HDFS
         FileInputFormat.addInputPath(
             job,
             new Path(args[1])
