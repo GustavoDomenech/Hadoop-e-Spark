@@ -20,27 +20,27 @@ public class LogMapper
 
         String linha = valor.toString();
 
-        // Separa os campos do CSV
+        //separa os campos do CSV
         String[] campos = linha.split(",", -1);
 
-        // Ignora linhas inválidas ou incompletas
+        //sgnora linhas inválidas ou incompletas
         if (campos.length != 5) {
             return;
         }
 
-        // Ignora o cabeçalho
+        //sgnora o cabeçalho
         if (campos[0].trim().equalsIgnoreCase("timestamp")) {
             return;
         }
 
-        // O IP está na segunda coluna
+        //o ip ta na segunda coluna
         String ip = campos[1].trim();
 
         if (ip.isEmpty()) {
             return;
         }
 
-        // Emite (IP, 1)
+        //emite (ip, 1)
         ipSaida.set(ip);
         contexto.write(ipSaida, UM);
     }
