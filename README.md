@@ -85,10 +85,6 @@ Os experimentos foram executados no cluster Xivoco, com um nó master e três wo
 - Java 17.0.20.1;
 - Python 3.10.12.
 
-O HDFS utilizou blocos de 128 MiB. O YARN anunciava 8 GiB e 8 vCores por NodeManager. Entretanto, a inspeção do cgroup v2 dos workers mostrou `cpu.max = 100000 100000`, equivalente a uma cota de aproximadamente um CPU-equivalente por worker. Portanto, os vCores anunciados pelo YARN não devem ser interpretados como a quantidade efetiva de CPU disponível aos processos no ambiente.
-
-Essas características são importantes para interpretar os resultados, principalmente no experimento com quatro tarefas ou executores.
-
 ## 6. Preparação do ambiente Xivoco
 
 Esta seção descreve o procedimento para iniciar um novo ambiente Xivoco e preparar o projeto. O script `iniciar-cluster.sh` é fornecido pelo ambiente Xivoco no diretório do usuário; ele não faz parte deste repositório.
