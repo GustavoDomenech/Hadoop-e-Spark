@@ -1,0 +1,214 @@
+26/12/10 16:19:35 INFO SparkContext: Running Spark version 3.5.6
+26/12/10 16:19:35 INFO SparkContext: OS info Linux, 6.8.0-155-generic, amd64
+26/12/10 16:19:35 INFO SparkContext: Java version 17.0.20.1
+26/12/10 16:19:36 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/10 16:19:36 INFO ResourceUtils: ==============================================================
+26/12/10 16:19:36 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/10 16:19:36 INFO ResourceUtils: ==============================================================
+26/12/10 16:19:36 INFO SparkContext: Submitted application: AnaliseLogs-Q2
+26/12/10 16:19:36 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 512, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/10 16:19:36 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/10 16:19:36 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/10 16:19:36 INFO SecurityManager: Changing view acls to: aluno
+26/12/10 16:19:36 INFO SecurityManager: Changing modify acls to: aluno
+26/12/10 16:19:36 INFO SecurityManager: Changing view acls groups to: 
+26/12/10 16:19:36 INFO SecurityManager: Changing modify acls groups to: 
+26/12/10 16:19:36 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: aluno; groups with view permissions: EMPTY; users with modify permissions: aluno; groups with modify permissions: EMPTY
+26/12/10 16:19:36 INFO Utils: Successfully started service 'sparkDriver' on port 36985.
+26/12/10 16:19:36 INFO SparkEnv: Registering MapOutputTracker
+26/12/10 16:19:37 INFO SparkEnv: Registering BlockManagerMaster
+26/12/10 16:19:37 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/10 16:19:37 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/10 16:19:37 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/10 16:19:37 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-2f0eb233-d330-4b86-8a4d-b49295cb1171
+26/12/10 16:19:37 INFO MemoryStore: MemoryStore started with capacity 117.0 MiB
+26/12/10 16:19:37 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/10 16:19:37 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/10 16:19:37 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/10 16:19:38 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at master/10.1.63.240:8032
+26/12/10 16:19:39 INFO Configuration: resource-types.xml not found
+26/12/10 16:19:39 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/10 16:19:39 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (8192 MB per container)
+26/12/10 16:19:39 INFO Client: Will allocate AM container, with 896 MB memory including 384 MB overhead
+26/12/10 16:19:39 INFO Client: Setting up container launch context for our AM
+26/12/10 16:19:39 INFO Client: Setting up the launch environment for our AM container
+26/12/10 16:19:39 INFO Client: Preparing resources for our AM container
+26/12/10 16:19:39 INFO Client: Source and destination file systems are the same. Not copying hdfs:/spark/spark-libs.zip
+26/12/10 16:19:39 INFO Client: Uploading resource file:/opt/spark/python/lib/pyspark.zip -> hdfs://master:9000/user/aluno/.sparkStaging/application_1796910181165_0028/pyspark.zip
+26/12/10 16:19:39 INFO Client: Uploading resource file:/opt/spark/python/lib/py4j-0.10.9.7-src.zip -> hdfs://master:9000/user/aluno/.sparkStaging/application_1796910181165_0028/py4j-0.10.9.7-src.zip
+26/12/10 16:19:40 INFO Client: Uploading resource file:/tmp/spark-cb6a3aa2-485f-4bf7-a47f-e29d8311a81e/__spark_conf__2029638324149813398.zip -> hdfs://master:9000/user/aluno/.sparkStaging/application_1796910181165_0028/__spark_conf__.zip
+26/12/10 16:19:40 INFO SecurityManager: Changing view acls to: aluno
+26/12/10 16:19:40 INFO SecurityManager: Changing modify acls to: aluno
+26/12/10 16:19:40 INFO SecurityManager: Changing view acls groups to: 
+26/12/10 16:19:40 INFO SecurityManager: Changing modify acls groups to: 
+26/12/10 16:19:40 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: aluno; groups with view permissions: EMPTY; users with modify permissions: aluno; groups with modify permissions: EMPTY
+26/12/10 16:19:40 INFO Client: Submitting application application_1796910181165_0028 to ResourceManager
+26/12/10 16:19:40 INFO YarnClientImpl: Submitted application application_1796910181165_0028
+26/12/10 16:19:41 INFO Client: Application report for application_1796910181165_0028 (state: ACCEPTED)
+26/12/10 16:19:41 INFO Client: 
+	 client token: N/A
+	 diagnostics: AM container is launched, waiting for AM container to Register with RM
+	 ApplicationMaster host: N/A
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1796919580271
+	 final status: UNDEFINED
+	 tracking URL: http://master:8088/proxy/application_1796910181165_0028/
+	 user: aluno
+26/12/10 16:19:45 INFO YarnClientSchedulerBackend: Add WebUI Filter. org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter, Map(PROXY_HOSTS -> worker-2, PROXY_URI_BASES -> http://worker-2:8088/proxy/application_1796910181165_0028), /proxy/application_1796910181165_0028
+26/12/10 16:19:46 INFO Client: Application report for application_1796910181165_0028 (state: RUNNING)
+26/12/10 16:19:46 INFO Client: 
+	 client token: N/A
+	 diagnostics: N/A
+	 ApplicationMaster host: 10.1.85.115
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1796919580271
+	 final status: UNDEFINED
+	 tracking URL: http://master:8088/proxy/application_1796910181165_0028/
+	 user: aluno
+26/12/10 16:19:46 INFO YarnClientSchedulerBackend: Application application_1796910181165_0028 has started running.
+26/12/10 16:19:46 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34307.
+26/12/10 16:19:46 INFO NettyBlockTransferService: Server created on master.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:34307
+26/12/10 16:19:46 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/10 16:19:46 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, master.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local, 34307, None)
+26/12/10 16:19:46 INFO BlockManagerMasterEndpoint: Registering block manager master.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:34307 with 117.0 MiB RAM, BlockManagerId(driver, master.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local, 34307, None)
+26/12/10 16:19:46 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, master.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local, 34307, None)
+26/12/10 16:19:46 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, master.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local, 34307, None)
+26/12/10 16:19:46 INFO YarnSchedulerBackend$YarnSchedulerEndpoint: ApplicationMaster registered as NettyRpcEndpointRef(spark-client://YarnAM)
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /jobs: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /jobs/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /jobs/job: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /jobs/job/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /stages: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /stages/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /stages/stage: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /stages/stage/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /stages/pool: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /stages/pool/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /storage: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /storage/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /storage/rdd: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /storage/rdd/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:46 INFO ServerInfo: Adding filter to /environment: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:47 INFO ServerInfo: Adding filter to /environment/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:47 INFO ServerInfo: Adding filter to /executors: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:47 INFO ServerInfo: Adding filter to /executors/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:47 INFO ServerInfo: Adding filter to /executors/threadDump: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:47 INFO ServerInfo: Adding filter to /executors/threadDump/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:47 INFO ServerInfo: Adding filter to /executors/heapHistogram: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:47 INFO ServerInfo: Adding filter to /executors/heapHistogram/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:47 INFO ServerInfo: Adding filter to /static: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:47 INFO ServerInfo: Adding filter to /: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:47 INFO ServerInfo: Adding filter to /api: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:47 INFO ServerInfo: Adding filter to /jobs/job/kill: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:47 INFO ServerInfo: Adding filter to /stages/stage/kill: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:47 INFO ServerInfo: Adding filter to /metrics/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:52 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.1.96.140:40952) with ID 1,  ResourceProfileId 0
+26/12/10 16:19:52 INFO YarnClientSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/12/10 16:19:52 INFO BlockManagerMasterEndpoint: Registering block manager worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:39283 with 117.0 MiB RAM, BlockManagerId(1, worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local, 39283, None)
+26/12/10 16:19:53 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+26/12/10 16:19:53 INFO SharedState: Warehouse path is 'file:/home/aluno/analise-logs/spark-warehouse'.
+26/12/10 16:19:53 INFO ServerInfo: Adding filter to /SQL: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:53 INFO ServerInfo: Adding filter to /SQL/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:53 INFO ServerInfo: Adding filter to /SQL/execution: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:53 INFO ServerInfo: Adding filter to /SQL/execution/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:53 INFO ServerInfo: Adding filter to /static/sql: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/12/10 16:19:54 INFO InMemoryFileIndex: It took 96 ms to list leaf files for 1 paths.
+26/12/10 16:19:57 INFO FileSourceStrategy: Pushed Filters: 
+26/12/10 16:19:57 INFO FileSourceStrategy: Post-Scan Filters: 
+26/12/10 16:19:57 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/12/10 16:19:57 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/12/10 16:19:57 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter
+26/12/10 16:19:58 INFO CodeGenerator: Code generated in 480.620872 ms
+26/12/10 16:19:58 INFO HashAggregateExec: spark.sql.codegen.aggregate.map.twolevel.enabled is set to true, but current version of codegened fast hashmap does not support this aggregate.
+26/12/10 16:19:58 INFO CodeGenerator: Code generated in 94.181457 ms
+26/12/10 16:19:59 INFO CodeGenerator: Code generated in 166.292553 ms
+26/12/10 16:19:59 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 202.7 KiB, free 116.8 MiB)
+26/12/10 16:19:59 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 35.7 KiB, free 116.7 MiB)
+26/12/10 16:19:59 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on master.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:34307 (size: 35.7 KiB, free: 116.9 MiB)
+26/12/10 16:19:59 INFO SparkContext: Created broadcast 0 from csv at NativeMethodAccessorImpl.java:0
+26/12/10 16:19:59 INFO FileSourceScanExec: Planning scan with bin packing, max size: 245514467 bytes, open cost is considered as scanning 4194304 bytes.
+26/12/10 16:19:59 INFO CodeGenerator: Code generated in 56.444988 ms
+26/12/10 16:19:59 INFO SparkContext: Starting job: csv at NativeMethodAccessorImpl.java:0
+26/12/10 16:19:59 INFO DAGScheduler: Registering RDD 3 (csv at NativeMethodAccessorImpl.java:0) as input to shuffle 0
+26/12/10 16:19:59 INFO DAGScheduler: Registering RDD 7 (csv at NativeMethodAccessorImpl.java:0) as input to shuffle 1
+26/12/10 16:19:59 INFO DAGScheduler: Got job 0 (csv at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/12/10 16:19:59 INFO DAGScheduler: Final stage: ResultStage 2 (csv at NativeMethodAccessorImpl.java:0)
+26/12/10 16:19:59 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 1)
+26/12/10 16:19:59 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 1)
+26/12/10 16:19:59 INFO DAGScheduler: Submitting ShuffleMapStage 0 (MapPartitionsRDD[3] at csv at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/10 16:19:59 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 38.8 KiB, free 116.7 MiB)
+26/12/10 16:20:00 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 18.3 KiB, free 116.7 MiB)
+26/12/10 16:20:00 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on master.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:34307 (size: 18.3 KiB, free: 116.9 MiB)
+26/12/10 16:20:00 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1611
+26/12/10 16:20:00 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 0 (MapPartitionsRDD[3] at csv at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1))
+26/12/10 16:20:00 INFO YarnScheduler: Adding task set 0.0 with 2 tasks resource profile 0
+26/12/10 16:20:00 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local, executor 1, partition 0, NODE_LOCAL, 9604 bytes) 
+26/12/10 16:20:00 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:39283 (size: 18.3 KiB, free: 116.9 MiB)
+26/12/10 16:20:03 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:39283 (size: 35.7 KiB, free: 116.9 MiB)
+26/12/10 16:20:11 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local, executor 1, partition 1, NODE_LOCAL, 9604 bytes) 
+26/12/10 16:20:11 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 11327 ms on worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local (executor 1) (1/2)
+26/12/10 16:20:17 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 6092 ms on worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local (executor 1) (2/2)
+26/12/10 16:20:17 INFO YarnScheduler: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/12/10 16:20:17 INFO DAGScheduler: ShuffleMapStage 0 (csv at NativeMethodAccessorImpl.java:0) finished in 17.608 s
+26/12/10 16:20:17 INFO DAGScheduler: looking for newly runnable stages
+26/12/10 16:20:17 INFO DAGScheduler: running: Set()
+26/12/10 16:20:17 INFO DAGScheduler: waiting: Set(ShuffleMapStage 1, ResultStage 2)
+26/12/10 16:20:17 INFO DAGScheduler: failed: Set()
+26/12/10 16:20:17 INFO DAGScheduler: Submitting ShuffleMapStage 1 (MapPartitionsRDD[7] at csv at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/10 16:20:17 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 40.7 KiB, free 116.6 MiB)
+26/12/10 16:20:17 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 19.5 KiB, free 116.6 MiB)
+26/12/10 16:20:17 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on master.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:34307 (size: 19.5 KiB, free: 116.9 MiB)
+26/12/10 16:20:17 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1611
+26/12/10 16:20:17 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 1 (MapPartitionsRDD[7] at csv at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/12/10 16:20:17 INFO YarnScheduler: Adding task set 1.0 with 1 tasks resource profile 0
+26/12/10 16:20:17 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 2) (worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local, executor 1, partition 0, NODE_LOCAL, 8999 bytes) 
+26/12/10 16:20:17 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:39283 (size: 19.5 KiB, free: 116.9 MiB)
+26/12/10 16:20:17 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 0 to 10.1.96.140:40952
+26/12/10 16:20:18 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 2) in 492 ms on worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local (executor 1) (1/1)
+26/12/10 16:20:18 INFO YarnScheduler: Removed TaskSet 1.0, whose tasks have all completed, from pool 
+26/12/10 16:20:18 INFO DAGScheduler: ShuffleMapStage 1 (csv at NativeMethodAccessorImpl.java:0) finished in 0.510 s
+26/12/10 16:20:18 INFO DAGScheduler: looking for newly runnable stages
+26/12/10 16:20:18 INFO DAGScheduler: running: Set()
+26/12/10 16:20:18 INFO DAGScheduler: waiting: Set(ResultStage 2)
+26/12/10 16:20:18 INFO DAGScheduler: failed: Set()
+26/12/10 16:20:18 INFO DAGScheduler: Submitting ResultStage 2 (MapPartitionsRDD[10] at csv at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/12/10 16:20:18 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 242.7 KiB, free 116.4 MiB)
+26/12/10 16:20:18 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 91.5 KiB, free 116.3 MiB)
+26/12/10 16:20:18 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on master.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:34307 (size: 91.5 KiB, free: 116.8 MiB)
+26/12/10 16:20:18 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1611
+26/12/10 16:20:18 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 2 (MapPartitionsRDD[10] at csv at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/12/10 16:20:18 INFO YarnScheduler: Adding task set 2.0 with 1 tasks resource profile 0
+26/12/10 16:20:18 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 3) (worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local, executor 1, partition 0, NODE_LOCAL, 9010 bytes) 
+26/12/10 16:20:18 INFO BlockManagerInfo: Removed broadcast_1_piece0 on master.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:34307 in memory (size: 18.3 KiB, free: 116.8 MiB)
+26/12/10 16:20:18 INFO BlockManagerInfo: Removed broadcast_1_piece0 on worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:39283 in memory (size: 18.3 KiB, free: 116.9 MiB)
+26/12/10 16:20:18 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:39283 (size: 91.5 KiB, free: 116.8 MiB)
+26/12/10 16:20:18 INFO MapOutputTrackerMasterEndpoint: Asked to send map output locations for shuffle 1 to 10.1.96.140:40952
+26/12/10 16:20:18 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 3) in 779 ms on worker-1.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local (executor 1) (1/1)
+26/12/10 16:20:18 INFO YarnScheduler: Removed TaskSet 2.0, whose tasks have all completed, from pool 
+26/12/10 16:20:18 INFO DAGScheduler: ResultStage 2 (csv at NativeMethodAccessorImpl.java:0) finished in 0.882 s
+26/12/10 16:20:18 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/10 16:20:18 INFO YarnScheduler: Killing all running tasks in stage 2: Stage finished
+26/12/10 16:20:18 INFO DAGScheduler: Job 0 finished: csv at NativeMethodAccessorImpl.java:0, took 19.120097 s
+26/12/10 16:20:18 INFO FileFormatWriter: Start to commit write Job 552c4876-b44f-4834-84cb-0ade35883751.
+26/12/10 16:20:19 INFO FileFormatWriter: Write Job 552c4876-b44f-4834-84cb-0ade35883751 committed. Elapsed time: 30 ms.
+26/12/10 16:20:19 INFO FileFormatWriter: Finished processing stats for write job 552c4876-b44f-4834-84cb-0ade35883751.
+Consulta Q2 concluida com sucesso!
+Resultado gravado em: hdfs:///dados/benchmark/paralelismo/teste_spark_p1
+26/12/10 16:20:19 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/10 16:20:19 INFO SparkUI: Stopped Spark web UI at http://master.svc-job-nbvpwtkr1ubmognaaact.terminal-web.svc.cluster.local:4040
+26/12/10 16:20:19 INFO YarnClientSchedulerBackend: Interrupting monitor thread
+26/12/10 16:20:19 INFO YarnClientSchedulerBackend: Shutting down all executors
+26/12/10 16:20:19 INFO YarnSchedulerBackend$YarnDriverEndpoint: Asking each executor to shut down
+26/12/10 16:20:19 INFO YarnClientSchedulerBackend: YARN client scheduler backend Stopped
+26/12/10 16:20:19 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/10 16:20:19 INFO MemoryStore: MemoryStore cleared
+26/12/10 16:20:19 INFO BlockManager: BlockManager stopped
+26/12/10 16:20:19 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/10 16:20:19 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/10 16:20:19 INFO SparkContext: Successfully stopped SparkContext
+26/12/10 16:20:19 INFO ShutdownHookManager: Shutdown hook called
+26/12/10 16:20:19 INFO ShutdownHookManager: Deleting directory /tmp/spark-cb6a3aa2-485f-4bf7-a47f-e29d8311a81e/pyspark-72a1672b-2a65-48ed-97ff-e13325542f50
+26/12/10 16:20:19 INFO ShutdownHookManager: Deleting directory /tmp/spark-cb6a3aa2-485f-4bf7-a47f-e29d8311a81e
+26/12/10 16:20:19 INFO ShutdownHookManager: Deleting directory /tmp/spark-e151930c-fcb7-45fd-b176-e340250769cf

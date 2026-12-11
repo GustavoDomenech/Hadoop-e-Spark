@@ -1,0 +1,7 @@
+framework,paralelismo,unidade,execucoes,mediana_s,media_s,desvio_padrao_s,cv_percentual,amplitude_s,minimo_s,maximo_s
+hadoop,1,mappers,3,65.687,65.662,0.479,0.73,0.957,65.171,66.128
+hadoop,2,mappers,3,55.889,55.382,1.058,1.91,1.924,54.166,56.090
+hadoop,4,mappers,3,57.257,56.638,1.165,2.06,2.068,55.295,57.363
+spark,1,executores,3,46.520,46.709,1.958,4.19,3.903,44.852,48.755
+spark,2,executores,3,41.651,41.710,0.330,0.79,0.653,41.413,42.066
+spark,4,executores,3,56.385,56.805,1.024,1.80,1.915,56.057,57.972

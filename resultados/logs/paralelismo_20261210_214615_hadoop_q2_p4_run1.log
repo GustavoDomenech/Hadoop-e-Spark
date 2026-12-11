@@ -1,0 +1,84 @@
+$ hadoop jar hadoop/logs-mapreduce.jar LogDriver q2 hdfs:///dados/logs/logs_10m.csv /dados/benchmark/paralelismo_20261210_214615/hadoop/q2_p4_run1 134217728
+
+2026-12-10 21:50:08,564 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at master/10.1.63.240:8032
+2026-12-10 21:50:09,333 WARN mapreduce.JobResourceUploader: Hadoop command-line option parsing not performed. Implement the Tool interface and execute your application with ToolRunner to remedy this.
+2026-12-10 21:50:09,369 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/aluno/.staging/job_1796910181165_0046
+2026-12-10 21:50:10,031 INFO input.FileInputFormat: Total input files to process : 1
+2026-12-10 21:50:10,172 INFO mapreduce.JobSubmitter: number of splits:4
+2026-12-10 21:50:10,574 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1796910181165_0046
+2026-12-10 21:50:10,574 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-10 21:50:10,875 INFO conf.Configuration: resource-types.xml not found
+2026-12-10 21:50:10,875 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-10 21:50:10,984 INFO impl.YarnClientImpl: Submitted application application_1796910181165_0046
+2026-12-10 21:50:11,065 INFO mapreduce.Job: The url to track the job: http://master:8088/proxy/application_1796910181165_0046/
+2026-12-10 21:50:11,065 INFO mapreduce.Job: Running job: job_1796910181165_0046
+2026-12-10 21:50:21,366 INFO mapreduce.Job: Job job_1796910181165_0046 running in uber mode : false
+2026-12-10 21:50:21,368 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-10 21:50:36,735 INFO mapreduce.Job:  map 25% reduce 0%
+2026-12-10 21:50:38,755 INFO mapreduce.Job:  map 50% reduce 0%
+2026-12-10 21:50:45,819 INFO mapreduce.Job:  map 92% reduce 0%
+2026-12-10 21:50:49,854 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-10 21:50:55,908 INFO mapreduce.Job:  map 100% reduce 69%
+2026-12-10 21:50:59,947 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-10 21:50:59,963 INFO mapreduce.Job: Job job_1796910181165_0046 completed successfully
+2026-12-10 21:51:00,124 INFO mapreduce.Job: Counters: 54
+	File System Counters
+		FILE: Number of bytes read=302561727
+		FILE: Number of bytes written=469749794
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=486847346
+		HDFS: Number of bytes written=8280
+		HDFS: Number of read operations=17
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Launched map tasks=4
+		Launched reduce tasks=1
+		Data-local map tasks=4
+		Total time spent by all maps in occupied slots (ms)=75282
+		Total time spent by all reduces in occupied slots (ms)=20146
+		Total time spent by all map tasks (ms)=75282
+		Total time spent by all reduce tasks (ms)=20146
+		Total vcore-milliseconds taken by all map tasks=75282
+		Total vcore-milliseconds taken by all reduce tasks=20146
+		Total megabyte-milliseconds taken by all map tasks=77088768
+		Total megabyte-milliseconds taken by all reduce tasks=20629504
+	Map-Reduce Framework
+		Map input records=10000001
+		Map output records=10000000
+		Map output bytes=145598698
+		Map output materialized bytes=165598722
+		Input split bytes=428
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=500
+		Reduce shuffle bytes=165598722
+		Reduce input records=10000000
+		Reduce output records=500
+		Spilled Records=28270796
+		Shuffled Maps =4
+		Failed Shuffles=0
+		Merged Map outputs=4
+		GC time elapsed (ms)=1783
+		CPU time spent (ms)=44050
+		Physical memory (bytes) snapshot=1437274112
+		Virtual memory (bytes) snapshot=13396746240
+		Total committed heap usage (bytes)=996016128
+		Peak Map Physical memory (bytes)=262721536
+		Peak Map Virtual memory (bytes)=2683486208
+		Peak Reduce Physical memory (bytes)=402096128
+		Peak Reduce Virtual memory (bytes)=2684854272
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=486846918
+	File Output Format Counters 
+		Bytes Written=8280

@@ -1,0 +1,7 @@
+lote,framework,paralelismo,unidade,execucoes,mediana_s,media_s,minimo_s,maximo_s
+paralelismo_20261210_214615,hadoop,1,mappers,3,65.687,65.662,65.171,66.128
+paralelismo_20261210_214615,hadoop,2,mappers,3,55.889,55.382,54.166,56.090
+paralelismo_20261210_214615,hadoop,4,mappers,3,57.257,56.638,55.295,57.363
+paralelismo_20261210_214615,spark,1,executores,3,46.520,46.709,44.852,48.755
+paralelismo_20261210_214615,spark,2,executores,3,41.651,41.710,41.413,42.066
+paralelismo_20261210_214615,spark,4,executores,3,56.385,56.805,56.057,57.972
